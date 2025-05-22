@@ -1,5 +1,7 @@
 # Architecture of the server
 
+![Communication drawio](https://github.com/user-attachments/assets/a2b8040e-f758-43ac-ba89-d3dd77becc4a)
+
 ## Globals
 
 ### Config
@@ -16,6 +18,9 @@ The bus will connect the user interface ,Minecraft servers interfaces and the co
 It allow to register callback on a event, and trigger events. Arguments of callback are defined by the event.
 This architecture allow to have multiple user interface and multiple servers simultaneously.
 
+### Server config
+
+The usage is not defined yet
 
 ## User Interface
 
