@@ -1,6 +1,6 @@
 # Architecture of the server
 
-![Communication drawio](architecture.drawio.svg)
+![Communication drawio](https://raw.githubusercontent.com/wiki/T0ine34/forge-server-manager/architecture.drawio.png)
 
 ## Globals
 
