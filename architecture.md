@@ -1,6 +1,6 @@
 # Architecture of the server
 
-![Communication drawio](https://github.com/user-attachments/assets/a2b8040e-f758-43ac-ba89-d3dd77becc4a)
+![Communication drawio](architecture.drawio.svg)
 
 ## Globals
 
