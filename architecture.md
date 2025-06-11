@@ -36,41 +36,58 @@ It has it's own bus interface to be able to respond to events from the bus and t
 
 ### Config (File)
 
-A json file containing data like minecraft server directory or database path.
+A json file telling witch modules to load, as well as necessary parameters for the bus and the application.
 Also define which user interface to start. Provde the path for loading the server configuration file and the user database file.
+
+See [the documentation of the config module](https://github.com/T0ine34/python-sample/blob/main/README.md#configpy) for more information on what can be configured.
+
+```json
+{
+    "app_data_path" : "/var/minecraft", // the path to the application data directory, should be used as a base path for others elements
+    "minecraft_servers_dirs" : [ // list of directories where it is allowed to create Minecraft servers
+        "${app_data_path}/servers"
+    ],
+    "server_config_path" : "${app_data_path}/servers.json", // the path to the server configuration file, containing data about each server
+    "client_database_path" : "${app_data_path}/client.db", // the path to the user database file, containing data about each user
+    "user_interface_modules" : { // dictionary of user interface modules to load, the key is the module type
+        "web" : {
+            "name" : "Web Server", // the name of the module, used for display
+            "enabled" : true,     // if true, the module will be loaded, it is ignored if false
+            "port" : 5000        // the port to use for the web server
+        },
+        "tk_window" : {
+            "name" : "Tkinter Window", // the name of the module, used for display
+            "enabled" : false         // if true, the module will be loaded, it is ignored if false
+        }
+    },
+    "bus" : { // settings for the bus, it is not recommended to change these values
+        "memory_size" : 8, // the size of the shared memory list, in nb of elements
+        "max_string_length" : 8192 // the maximum length of a string in the shared memory list, in bytes
+    }
+}
+```
 
 ### Server config (File)
 
 A json configuration file containing data relatives to each server.
 
 #### Common data:
-name        | type      | default value | comment
-------------|-----------|---------------|---------
-name        | string    | n/a           | the name of the server, also define the directory of the server
-type        | string    | n/a           | the type of the server, like forge, fabric, vanilla, etc.
-mc_version  | string    | n/a           | the version of minecraft of the server
-ram         | int       | 1024          | the amount of ram to allocate to the server
-autostart   | bool      | false         | if true, the server will be started at the beginning of the program
-
-#### Forge data:
-name          | type      | default value | comment
---------------|-----------|---------------|---------
-forge_version | string    | n/a           | the version of forge to use
-
-#### Fabric data:
-name           | type      | default value | comment
----------------|-----------|---------------|---------
-fabric_version | string    | n/a           | the version of fabric to use
-
-#### Vanilla data:
-name           | type      | default value | comment
----------------|-----------|---------------|---------
+name              | type      | default value | comment
+------------------|-----------|---------------|---------
+type              | string    | n/a           | the type of the server, like `forge`, `fabric`, `vanilla`, etc.
+path              | string    | n/a           | the path to the server directory
+created_at        | string    | n/a           | the date of creation, in ISO format
+autostart         | bool      | false         | if true, the server will be started at the beginning of the program
+ram               | int       | 1024          | the amount of ram to allocate to the server
+mc_version        | string    | n/a           | the version of minecraft of the server
+modloader_version | string    | null          | the version of the modloader to use, `null` if not applicable
 
 
 ## Bus
 
 The bus will connect the user interface ,Minecraft servers interfaces and the core.  
-It allow to register callback on a event, and trigger events. Arguments of callback are defined by the event.  
+It allow to register callback on a event, and trigger events. Arguments of callback are defined by the event.
+Internally, it use multiple shared memory lists to communoicates between the different components.
 This architecture allow to have multiple user interface and multiple servers simultaneously.
 
 ### Bus (Class)
