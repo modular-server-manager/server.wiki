@@ -35,6 +35,7 @@
   - [PLAYERS.LIST](#playerslist)
   - [GET_VERSIONS.MINECRAFT](#getversionsminecraft)
   - [GET_VERSIONS.FORGE](#getversionsforge)
+  - [GET_DIRECTORIES.MINECRAFT](#getdirectoriesminecraft)
 
 # Server initiative events
 
@@ -341,3 +342,13 @@
 - **Id**: `0x0302`
 - **Destination**: core
 - **Returns**: `Dict[Version, Dict[str, Any]]`
+
+# Get directories events
+
+## GET_DIRECTORIES.MINECRAFT
+- **Description**: Triggered to get available Minecraft directories.
+- **Arguments**: 
+    - `timestamp`: `datetime`
+- **Id**: `0x0401`
+- **Destination**: core
+- **Returns**: `list[str]`
