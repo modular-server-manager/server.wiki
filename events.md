@@ -171,116 +171,116 @@ Request to create a new server.
 
 ## 00010 - SERVER.DELETE
 
-No description available.
+Request to delete a server.
 
 ### Arguments: 
 
 | Name | Type | ID | Description |
 |------|------|----|-------------|
-| timestamp | `datetime` | 001 | No description available. |
-| server_name | `str` | 002 | No description available. |
+| timestamp | `datetime` | 001 | the exact time the message was sent |
+| server_name | `str` | 002 | the name of the server to delete |
 
 
 ### Returns:
 
-`None` : No description available.
+`None` : Nothing
 
 ---
 
 ## 00011 - SERVER.RENAME
 
-No description available.
+Request to rename a server.
 
 ### Arguments: 
 
 | Name | Type | ID | Description |
 |------|------|----|-------------|
-| timestamp | `datetime` | 001 | No description available. |
-| server_name | `str` | 002 | No description available. |
-| new_name | `str` | 003 | No description available. |
+| timestamp | `datetime` | 001 | the exact time the message was sent |
+| server_name | `str` | 002 | the current name of the server |
+| new_name | `str` | 003 | the new name for the server |
 
 
 ### Returns:
 
-`None` : No description available.
+`None` : Nothing
 
 ---
 
 ## 00012 - SERVER.CREATED
 
-No description available.
+Fired after a server has been created.
 
 ### Arguments: 
 
 | Name | Type | ID | Description |
 |------|------|----|-------------|
-| timestamp | `datetime` | 001 | No description available. |
-| server_name | `str` | 002 | No description available. |
-| server_type | `str` | 003 | No description available. |
-| server_path | `str` | 004 | No description available. |
-| autostart | `bool` | 005 | No description available. |
-| mc_version | `Version` | 006 | No description available. |
-| modloader_version | `Version` | 007 | No description available. |
-| ram | `int` | 008 | No description available. |
+| timestamp | `datetime` | 001 | the exact time the message was sent |
+| server_name | `str` | 002 | the name of the server that was created |
+| server_type | `str` | 003 | the type of the server |
+| server_path | `str` | 004 | the path where the server was created |
+| autostart | `bool` | 005 | whether the server should autostart |
+| mc_version | `Version` | 006 | the Minecraft version for the server |
+| modloader_version | `Version` | 007 | the modloader version (if not vanilla) |
+| ram | `int` | 008 | the amount of RAM allocated |
 
 
 ### Returns:
 
-`None` : No description available.
+`None` : Nothing
 
 ---
 
 ## 00013 - SERVER.DELETED
 
-No description available.
+Fired after a server has been deleted.
 
 ### Arguments: 
 
 | Name | Type | ID | Description |
 |------|------|----|-------------|
-| timestamp | `datetime` | 001 | No description available. |
-| server_name | `str` | 002 | No description available. |
+| timestamp | `datetime` | 001 | the exact time the message was sent |
+| server_name | `str` | 002 | the name of the server that was deleted |
 
 
 ### Returns:
 
-`None` : No description available.
+`None` : Nothing
 
 ---
 
 ## 00014 - SERVER.RENAMED
 
-No description available.
+Fired after a server has been renamed.
 
 ### Arguments: 
 
 | Name | Type | ID | Description |
 |------|------|----|-------------|
-| timestamp | `datetime` | 001 | No description available. |
-| server_name | `str` | 002 | No description available. |
-| new_name | `str` | 003 | No description available. |
+| timestamp | `datetime` | 001 | the exact time the message was sent |
+| server_name | `str` | 002 | the previous name of the server |
+| new_name | `str` | 003 | the new name of the server |
 
 
 ### Returns:
 
-`None` : No description available.
+`None` : Nothing
 
 ---
 
 ## 00015 - SERVER.LIST
 
-No description available.
+Request a list of all servers.
 
 ### Arguments: 
 
 | Name | Type | ID | Description |
 |------|------|----|-------------|
-| timestamp | `datetime` | 001 | No description available. |
+| timestamp | `datetime` | 001 | the exact time the message was sent |
 
 
 ### Returns:
 
-`List[Dict[str, Any]]` : No description available.
+`List[Dict[str, Any]]` : A list of dictionaries, each containing server information
 
 ---
 
@@ -364,19 +364,19 @@ Fired when a server is being created.
 
 ## 00020 - SERVER.STARTED_AT
 
-No description available.
+Request the time a server was started. Returns a datetime object representing the start time.
 
 ### Arguments: 
 
 | Name | Type | ID | Description |
 |------|------|----|-------------|
-| timestamp | `datetime` | 001 | No description available. |
-| server_name | `str` | 002 | No description available. |
+| timestamp | `datetime` | 001 | the exact time the message was sent |
+| server_name | `str` | 002 | the name of the server |
 
 
 ### Returns:
 
-`datetime` : No description available.
+`datetime` : The datetime object representing the server's start time
 
 ---
 
