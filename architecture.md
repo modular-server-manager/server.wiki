@@ -1,26 +1,5 @@
 <!-- github wiki -->
 
-# Table of contents
-- [Architecture diagram](#architecture-diagram)
-- [Global](#global)
-  - [Core](#core)
-  - [Config (File)](#config-file)
-  - [Server config (File)](#server-config-file)
-- [Bus](#bus)
-  - [Bus (Class)](#bus-class)
-  - [BusDispatcher](#busdispatcher)
-- [User Interface](#user-interface)
-  - [BaseInterface](#baseinterface)
-  - [User Database (File)](#user-database-file)
-  - [WebServer](#webserver)
-  - [TkInterface](#tkinterface)
-- [Minecraft](#minecraft)
-  - [BaseMcServer](#basemcserver)
-  - [MinecraftServer](#minecraftserver)
-  - [ForgeServer](#forgeserver)
-  - [FabricServer](#fabricserver)
-
-
 # Architecture diagram
 ![Communication drawio](https://raw.githubusercontent.com/wiki/T0ine34/forge-server-manager/architecture.drawio.png)
 
