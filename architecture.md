@@ -1,7 +1,12 @@
 <!-- github wiki -->
 
 # Architecture diagram
+
 ![Communication drawio](https://raw.githubusercontent.com/wiki/T0ine34/forge-server-manager/architecture.drawio.png)
+
+# File structure diagram
+
+![File structure drawio](https://raw.githubusercontent.com/wiki/T0ine34/forge-server-manager/files.drawio.png)
 
 # Classes
 
